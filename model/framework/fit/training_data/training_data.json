@@ -1,0 +1,46 @@
+{
+  "eos_id": "eos6aun",
+  "slug": "rxn-fingerprint",
+  "task": "Representation",
+  "subtask": "Featurization",
+  "status": "unreleased",
+  "caveat": "Trained on reactions from Pistachio, a commercial database, so nothing is stored. The fingerprint is meant for whole reaction SMILES; a single molecule gives numbers but was not what the model was trained on.",
+  "licence_note": "No data is stored. The October record gives LicenseRef-NextMove-Pistachio-commercial for the Pistachio reactions, read at https://www.nextmovesoftware.com/pistachio.html (database terms).",
+  "label_origin": "computed",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "libraries": [
+    {
+      "name": "pistachio-mlm-pretraining",
+      "status": "unreleased",
+      "dataset_role": "self-supervised-pretraining",
+      "dataset": "Pistachio reactions, version 191118 (NextMove Software): about 2.6 million reaction SMILES after removing duplicates and invalid reactions",
+      "label_origin": "none",
+      "reason_code": "commercial",
+      "reason": "Pistachio is a commercial database of NextMove Software. The authors did not release the reactions, the split or the class labels they used.",
+      "evidence": "eos6aun installs rxnfp==0.1.0 (Dockerfile) and calls get_default_model_and_tokenizer(), which loads bert_ft; bert_ft/pytorch_model.bin in the PyPI wheel (sha256 5bb7f9f5) is the file in github.com/rxn4chemistry/rxnfp (git blob e89e6483), unchanged since the first release of 2020-07-09; Schwaller et al., arXiv 2012.06051 (Nature Machine Intelligence 3, 144), Methods and Data availability (BERT pretrained by masked language modelling on the reactions, 820k steps)",
+      "confidence": "high",
+      "note": "The entries are reactions, not molecules, so n_compounds is left out. The data was split 90/5/5 into train, validation and test, keeping reactions with the same product together."
+    },
+    {
+      "name": "pistachio-namerxn-classification",
+      "status": "unreleased",
+      "dataset_role": "fine-tuning",
+      "dataset": "Pistachio reactions, version 191118 (NextMove Software): training split with NameRXN reaction classes, about 2.4 million reactions",
+      "label_type": "multiclass",
+      "label_rule": "name reaction class assigned by the rule-based software NameRXN, including an 'Unrecognised' class",
+      "label_origin": "computed",
+      "reason_code": "commercial",
+      "reason": "Pistachio is a commercial database of NextMove Software. The authors did not release the reactions, the split or the class labels they used.",
+      "evidence": "eos6aun installs rxnfp==0.1.0 (Dockerfile) and calls get_default_model_and_tokenizer(), which loads bert_ft; bert_ft/pytorch_model.bin in the PyPI wheel (sha256 5bb7f9f5) is the file in github.com/rxn4chemistry/rxnfp (git blob e89e6483), unchanged since the first release of 2020-07-09; Schwaller et al., arXiv 2012.06051 (Nature Machine Intelligence 3, 144), Methods and Data availability ('We refer to the fingerprint fine-tuned on the Pistachio training set as rxnfp', 5 epochs); the shipped file has no classifier head",
+      "confidence": "high",
+      "note": "Counted in reactions, not molecules. The test set had 132,213 reactions in 792 classes and is not training data. These are the reactions of the pretraining entry, so the two counts must not be added."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and provenance.csv)",
+    "collected": "October 2026",
+    "converted": "2026-12-28"
+  }
+}
